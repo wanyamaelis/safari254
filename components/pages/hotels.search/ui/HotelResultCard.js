@@ -31,16 +31,20 @@ export function HotelResultCard({
   const totalExcludindDiscount = +breakdown.totalBeforeDiscount;
   const totalIncludinhDiscount = +breakdown.discountedTotalPerPassenger;
 
+  const hasRating =
+    typeof rating === "number" && Number.isFinite(rating) && totalReviews > 0;
+
   // Booking.com 10-point scale conversion e.g. 4.2 -> 8.4
-  const bookingScore = rating > 5 ? rating : (rating * 2);
-  const scoreLabel =
-    bookingScore >= 9.0
-      ? "Superb"
-      : bookingScore >= 8.5
-      ? "Very Good"
-      : bookingScore >= 8.0
-      ? "Fabulous"
-      : "Good";
+  const bookingScore = hasRating ? (rating > 5 ? rating : rating * 2) : null;
+  const scoreLabel = !hasRating
+    ? "New"
+    : bookingScore >= 9.0
+    ? "Superb"
+    : bookingScore >= 8.5
+    ? "Very Good"
+    : bookingScore >= 8.0
+    ? "Fabulous"
+    : "Good";
 
   return (
     <div className="group rounded-lg border border-gray-200 bg-white p-4 shadow-xs hover:border-gray-300 hover:shadow-md transition-all flex flex-col md:flex-row gap-4 relative">
@@ -134,17 +138,17 @@ export function HotelResultCard({
                 {scoreLabel}
               </span>
               <span className="text-xs text-[#595959]">
-                {totalReviews} reviews
+                {totalReviews > 0 ? `${totalReviews} reviews` : "No reviews yet"}
               </span>
             </div>
             <span className="flex h-8 w-8 items-center justify-center rounded-[4px] rounded-br-none bg-[#003580] text-xs font-black text-white shrink-0">
-              {bookingScore.toFixed(1)}
+              {hasRating ? bookingScore.toFixed(1) : "—"}
             </span>
           </div>
 
           {/* Pricing Section */}
           <div className="mt-4 md:mt-auto text-right w-full">
-            <span className="text-xs text-[#595959] block">1 night, 1 adult</span>
+            <span className="text-xs text-[#595959] block">per night</span>
 
             {totalDiscount > 0 ? (
               <div className="space-y-0.5">

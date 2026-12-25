@@ -33,7 +33,7 @@
   },
   "payments": {
     "title": "Payments",
-    "path": "/user/payments"
+    "path": "/user/settings?tab=payments"
   },
   "profile": {
     "title": "Profile",

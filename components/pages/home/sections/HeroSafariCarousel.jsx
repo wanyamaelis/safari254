@@ -20,6 +20,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { buildHotelSearchUrl } from "@/lib/helpers/hotels/buildHotelSearchUrl";
 
 // Curated list of premier African safari destinations
 const FEATURED_SAFARI_DESTINATIONS = [
@@ -407,7 +408,14 @@ export function HeroSafariCarousel({ className }) {
             const checkOutDate = new Date();
             checkOutDate.setDate(checkOutDate.getDate() + 18);
 
-            const searchUrl = `/hotels/search?city=${encodeURIComponent(dest.city)}&country=${encodeURIComponent(dest.country)}&checkIn=${checkInDate.getTime()}&checkOut=${checkOutDate.getTime()}&rooms=1&guests=2`;
+            const searchUrl = buildHotelSearchUrl({
+              city: dest.city,
+              country: dest.country,
+              checkIn: checkInDate,
+              checkOut: checkOutDate,
+              rooms: 1,
+              guests: 2,
+            });
 
             return (
               <div
@@ -702,7 +710,10 @@ export function HeroSafariCarousel({ className }) {
                 Close
               </button>
               <Link
-                href={`/hotels/search?city=${encodeURIComponent(previewDestination.city)}&country=${encodeURIComponent(previewDestination.country)}&rooms=1&guests=2`}
+                href={buildHotelSearchUrl({
+                  city: previewDestination.city,
+                  country: previewDestination.country,
+                })}
                 className="flex items-center gap-1.5 px-5 py-2 rounded-[4px] bg-[#006ce4] hover:bg-[#0057b8] text-white text-xs font-bold transition-colors shadow-xs"
               >
                 <span>Search Stays in {previewDestination.city}</span>

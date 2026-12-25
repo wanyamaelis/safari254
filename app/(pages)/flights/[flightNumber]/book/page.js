@@ -51,6 +51,8 @@ export default async function FlightBookPage({ params, searchParams }) {
     notFound();
   }
 
+  metaData.departureDate = flight.date;
+
   let hasPendingBooking = false;
   let bookingId = null;
   if (loggedIn) {

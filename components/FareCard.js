@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Loader2Icon } from "lucide-react";
 import { multiSegmentCombinedFareBreakDown } from "@/lib/db/schema/flightItineraries";
 import { multiRoomCombinedFareBreakDown } from "@/lib/helpers/hotels/priceCalculation";
+import { differenceInDays } from "date-fns";
 import { useDispatch, useSelector } from "react-redux";
 import { setRooms } from "@/reduxStore/features/hotelRoomSelectorSlice";
 import { EmptyResult } from "./EmptyResult";
@@ -128,8 +129,16 @@ export function HotelFareCard({ searchState, className = "" }) {
 
   const selected = useSelector((state) => state.hotelRoomsSelector.value);
 
+  const nights = Math.max(
+    1,
+    differenceInDays(
+      new Date(searchState.checkOut),
+      new Date(searchState.checkIn),
+    ),
+  );
+
   const { fareBreakdowns, total: computedTotal } =
-    multiRoomCombinedFareBreakDown(selected, searchState.guests);
+    multiRoomCombinedFareBreakDown(selected, nights);
 
   const fareTypeLabels = {
     base: "Base Fare",
@@ -203,10 +212,12 @@ export function HotelFareCard({ searchState, className = "" }) {
                                   ${Math.abs(breakdown[fareType]).toFixed(2)}
                                 </p>
                                 <p className="text-xs text-gray-500">
-                                  ({breakdown.rooms.length} × $
+                                  ({breakdown.nights}{" "}
+                                  {breakdown.nights > 1 ? "nights" : "night"} ×
+                                  $
                                   {Math.abs(
                                     +breakdown[fareType] /
-                                      +breakdown.rooms.length,
+                                      (+breakdown.nights || 1),
                                   ).toFixed(2)}
                                   )
                                 </p>

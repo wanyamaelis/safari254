@@ -12,10 +12,29 @@ import { usePathname } from "next/navigation";
 import { Checkbox } from "../ui/checkbox";
 import { AlertCircle, CheckCircleIcon, Info } from "lucide-react";
 import Link from "next/link";
+import { getBaseUrl } from "@/lib/baseUrl";
 import { Skeleton } from "../ui/skeleton";
 import { toast } from "../ui/use-toast";
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PK);
+const stripePublishableKey = process.env.NEXT_PUBLIC_STRIPE_PK;
+const stripePromise = stripePublishableKey
+  ? loadStripe(stripePublishableKey)
+  : null;
+
+export function CardPaymentsUnavailableMessage() {
+  return (
+    <div
+      role="alert"
+      className="mx-auto flex flex-col items-center justify-center gap-3 rounded-xl bg-amber-50 p-6 text-center text-amber-900 shadow-sm"
+    >
+      <AlertCircle className="h-6 w-6" />
+      <p className="max-w-md text-sm font-medium">
+        Card payments are not available right now. Please use another payment
+        option or try again later.
+      </p>
+    </div>
+  );
+}
 
 export default function PayWithNewCardForm({
   onSuccess = () => {},
@@ -26,6 +45,10 @@ export default function PayWithNewCardForm({
   paymentStatus,
   retry = () => {},
 }) {
+  if (!stripePromise) {
+    return <CardPaymentsUnavailableMessage />;
+  }
+
   if (paymentStatus === "succeeded") {
     return <PaymentSuccessMessage />;
   }
@@ -101,7 +124,7 @@ function CheckoutForm({ amount, currency, middleware, onSuccess }) {
       elements,
       redirect: "if_required",
       confirmParams: {
-        return_url: `${process.env.NEXT_PUBLIC_BASE_URL}${pathname}`,
+        return_url: `${getBaseUrl()}${pathname}`,
         save_payment_method: shouldSaveCard,
       },
     });
