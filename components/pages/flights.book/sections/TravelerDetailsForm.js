@@ -4,7 +4,7 @@ import { SelectCountry } from "@/components/SelectCountry";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { cn, debounce } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
 import { defaultPassengerFormValue } from "@/reduxStore/features/singlePassengerFormSlice";
 import { addMonths, addYears } from "date-fns";
@@ -44,12 +44,12 @@ export default function TravelerDetailsForm({
     }
   }, [travelerType, travelerKey, primaryTraveler, primaryPassengerEmail]);
 
-  const handleOnChange = debounce((e) => {
+  const handleOnChange = (e) => {
     const { name, value } = e.target;
     const extractName = name.split("-").at(-1);
     setPassengerFormInStorage({ [extractName]: value });
     setSessionTimeoutInStorage();
-  }, 300);
+  };
 
   // session storage
   function setPassengerFormInStorage(payload) {
@@ -163,7 +163,13 @@ export default function TravelerDetailsForm({
           required
           onChange={handleOnChange}
           error={errors?.passportExpiryDate}
-          minDate={addMonths(new Date(metaData?.departureDate), 6)}
+          minDate={addMonths(
+            metaData?.departureDate &&
+              !isNaN(new Date(metaData.departureDate).getTime())
+              ? new Date(metaData.departureDate)
+              : new Date(),
+            6,
+          )}
           maxDate={addYears(new Date(), 15)}
         />
         <p className="mt-2 text-xs font-bold text-destructive">
@@ -268,13 +274,13 @@ export default function TravelerDetailsForm({
           error={errors?.phoneNumber}
           containerPopover={global?.document?.body}
           dialCodePlaceholder={"+XXX"}
-          onChange={debounce((e) => {
+          onChange={(e) => {
             const parsed = JSON.parse(e.target.value);
             setPassengerFormInStorage({
               phoneNumber: parsed,
             });
             setSessionTimeoutInStorage();
-          }, 300)}
+          }}
         />
       </div>
       {true && (

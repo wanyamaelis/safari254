@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectToDB } from "@/lib/db/utilsDB";
 import dataModels from "@/lib/db/models";
+import { buildHotelSearchUrl } from "@/lib/helpers/hotels/buildHotelSearchUrl";
 
 export const dynamic = "force-dynamic";
 
@@ -319,24 +320,13 @@ export async function GET(request) {
 
     // Slice to limit
     const results = destinations.slice(0, limit).map((dest) => {
-      const checkInDate = new Date();
-      checkInDate.setDate(checkInDate.getDate() + 7);
-      const checkOutDate = new Date();
-      checkOutDate.setDate(checkOutDate.getDate() + 10);
-
-      const params = new URLSearchParams({
-        city: dest.name,
-        country: dest.country,
-        checkIn: checkInDate.getTime().toString(),
-        checkOut: checkOutDate.getTime().toString(),
-        rooms: "1",
-        guests: "2",
-      });
-
       return {
         ...dest,
-        dealsUrl: `/hotels/search?${params.toString()}`,
-        flightUrl: `/flights/search?destination=${encodeURIComponent(dest.name)}`,
+        dealsUrl: buildHotelSearchUrl({
+          city: dest.name,
+          country: dest.country,
+        }),
+        flightUrl: `/flights?destination=${encodeURIComponent(dest.name)}`,
       };
     });
 

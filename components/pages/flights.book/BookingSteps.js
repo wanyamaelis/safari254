@@ -134,7 +134,13 @@ export default function BookingSteps({ flight, metaData, searchStateObj }) {
   }
 
   function setPassengersDetailsError(err) {
-    setFormsError((prev) => ({ ...prev, passengersDetails: err }));
+    setFormsError((prev) => {
+      if (!err || Object.keys(err).length === 0) {
+        const { passengersDetails: _cleared, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, passengersDetails: err };
+    });
   }
   function renderComponent(tab) {
     switch (tab) {
@@ -146,7 +152,7 @@ export default function BookingSteps({ flight, metaData, searchStateObj }) {
             passengersCountObj={passengersObj}
             primaryPassengerEmail={metaData.userEmail}
             flightClass={metaData.flightClass}
-            departureDate={new Date(flight.date)}
+            metaData={metaData}
             nextStep={"passenger_preferences"}
           />
         );
@@ -179,7 +185,7 @@ export default function BookingSteps({ flight, metaData, searchStateObj }) {
             passengersCountObj={passengersObj}
             primaryPassengerEmail={metaData.userEmail}
             flightClass={metaData.flightClass}
-            departureDate={new Date(flight.date)}
+            metaData={metaData}
             nextStep={"passenger_preferences"}
           />
         );

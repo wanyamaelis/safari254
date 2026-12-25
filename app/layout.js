@@ -49,7 +49,9 @@ export const metadata = {
     "redux",
     "web app",
   ],
-  metadataBase: new URL("https://matson-safaris.vercel.app"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_BASE_URL || "https://safari254.vercel.app",
+  ),
   openGraph: {
     title: "Matson Safaris | Flights, Stays & Safari Adventures",
     description:
@@ -118,7 +120,7 @@ export default async function RootLayout({ children }) {
           <StoreProvider>
             <SessionProvider>
               <div className="mx-auto max-w-[1440px]">
-                <Notice />
+                {process.env.NODE_ENV !== "production" && <Notice />}
                 <MaintenanceNotice maintenanceMode={maintenanceMode} />
                 {children}
               </div>

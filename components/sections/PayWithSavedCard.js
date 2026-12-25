@@ -12,11 +12,15 @@ import { Elements, useStripe } from "@stripe/react-stripe-js";
 import { useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import { getBaseUrl } from "@/lib/baseUrl";
+import { CardPaymentsUnavailableMessage } from "./PayWithNewCardForm";
 import { ErrorMessage } from "../local-ui/errorMessage";
 import Link from "next/link";
 import { toast } from "../ui/use-toast";
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PK);
+const stripePublishableKey = process.env.NEXT_PUBLIC_STRIPE_PK;
+const stripePromise = stripePublishableKey
+  ? loadStripe(stripePublishableKey)
+  : null;
 export default function PayWithSavedCard({
   onSuccess = () => {},
   middleware = async (next = () => {}) => {}, // runs before confirming the payment
@@ -32,6 +36,9 @@ export default function PayWithSavedCard({
     fetchError,
     tryAgain,
   } = useFetchCards();
+  if (!stripePromise) {
+    return <CardPaymentsUnavailableMessage />;
+  }
   if (cardsLoading || paymentIntentsLoading) return <LoadingSkeleton />;
   if (paymentStatus === "succeeded") return <PaymentSuccessMessage />;
   if (error) {

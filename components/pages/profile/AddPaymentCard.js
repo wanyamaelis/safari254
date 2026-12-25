@@ -26,7 +26,10 @@ import { toast } from "../../ui/use-toast";
 import { DialogDescription } from "@radix-ui/react-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PK);
+const stripePublishableKey = process.env.NEXT_PUBLIC_STRIPE_PK;
+const stripePromise = stripePublishableKey
+  ? loadStripe(stripePublishableKey)
+  : null;
 export function AddPaymentCard({
   customAddButtonElement,
   className,
@@ -43,7 +46,7 @@ export function AddPaymentCard({
 
   useEffect(() => {
     const controller = new AbortController();
-    if (opened) {
+    if (opened && stripePromise) {
       getSetupIntent();
     }
     async function getSetupIntent() {
@@ -144,10 +147,19 @@ export function AddPaymentCard({
         </DialogTrigger>
 
         <DialogContent>
-          {loading && <AddPaymentCardLoadingSkeleton />}
-
-          {!loading &&
-            (fetchingError ? (
+          {!stripePromise ? (
+            <>
+              <DialogHeader>
+                <DialogTitle>Add a new card</DialogTitle>
+              </DialogHeader>
+              <DialogDescription className="text-amber-900">
+                Card payments are not available right now. Please use another
+                payment option or try again later.
+              </DialogDescription>
+            </>
+          ) : loading ? (
+            <AddPaymentCardLoadingSkeleton />
+          ) : fetchingError ? (
               <>
                 <DialogHeader>
                   <DialogTitle>Something went wrong</DialogTitle>
@@ -196,7 +208,7 @@ export function AddPaymentCard({
                   />
                 </Elements>
               </>
-            ))}
+            )}
         </DialogContent>
       </Dialog>
     </div>
