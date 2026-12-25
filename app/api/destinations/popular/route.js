@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { connectToDB } from "@/lib/db/utilsDB";
 import dataModels from "@/lib/db/models";
 
+export const dynamic = "force-dynamic";
+
 // Curated high-fidelity popular global travel destinations
 const POPULAR_DESTINATIONS = [
   {

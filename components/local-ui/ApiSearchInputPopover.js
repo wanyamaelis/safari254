@@ -12,6 +12,7 @@ import { useState, useEffect, useRef } from "react";
 import { Skeleton } from "../ui/skeleton";
 
 import searchIcon from "@/public/icons/search.svg";
+import { getBaseUrl } from "@/lib/baseUrl";
 export function ApiSearchInputPopover({
   className,
   defaultSelected = {},
@@ -66,7 +67,7 @@ function SearchResults({
   getSearchResults = () => {},
   renderSearchResults = () => {},
   fetchInputs = {
-    url: process.env.NEXT_PUBLIC_BASE_URL,
+    url: getBaseUrl(),
     method: "GET",
     searchParamsName: "searchQuery",
     next: {

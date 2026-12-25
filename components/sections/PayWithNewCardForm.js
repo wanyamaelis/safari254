@@ -12,6 +12,7 @@ import { usePathname } from "next/navigation";
 import { Checkbox } from "../ui/checkbox";
 import { AlertCircle, CheckCircleIcon, Info } from "lucide-react";
 import Link from "next/link";
+import { getBaseUrl } from "@/lib/baseUrl";
 import { Skeleton } from "../ui/skeleton";
 import { toast } from "../ui/use-toast";
 
@@ -101,7 +102,7 @@ function CheckoutForm({ amount, currency, middleware, onSuccess }) {
       elements,
       redirect: "if_required",
       confirmParams: {
-        return_url: `${process.env.NEXT_PUBLIC_BASE_URL}${pathname}`,
+        return_url: `${getBaseUrl()}${pathname}`,
         save_payment_method: shouldSaveCard,
       },
     });

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { getBaseUrl } from "@/lib/baseUrl";
 import {
   CardCvcElement,
   CardExpiryElement,
@@ -55,7 +56,7 @@ export function AddPaymentCard({
       try {
         setLoading(true);
         const res = await fetch(
-          process.env.NEXT_PUBLIC_BASE_URL + "/api/stripe/setup_intent",
+          getBaseUrl() + "/api/stripe/setup_intent",
           {
             method: "POST",
             body: JSON.stringify({ idempotencyKey }),
@@ -246,7 +247,7 @@ function Form({
       payment_method: {
         card: elements.getElement("cardNumber"),
       },
-      return_url: `${process.env.NEXT_PUBLIC_BASE_URL}/user/profile`,
+      return_url: `${getBaseUrl()}/user/profile`,
     });
 
     setAdding(false);
