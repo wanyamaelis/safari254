@@ -2,7 +2,7 @@ import { BreadcrumbUI } from "@/components/local-ui/breadcrumb";
 import { AuthenticationCard } from "@/components/AuthenticationCard";
 
 import { auth } from "@/lib/auth";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cookies } from "next/headers";
 import NotFound from "@/app/not-found";
 import routes from "@/data/routes.json";
@@ -43,6 +43,10 @@ export default async function HotelBookPage({ params }) {
   const hotelDetails = await getHotel(slug, searchState);
   if (!hotelDetails || Object.keys(hotelDetails).length === 0)
     return notFound();
+
+  if (slug !== hotelDetails.slug) {
+    redirect(`/hotels/${encodeURIComponent(hotelDetails.slug)}/book`);
+  }
 
   const userDetails = await getUserDetails(session.user.id);
 

@@ -56,6 +56,12 @@ export async function POST(req) {
     }
 
     const hotel = await getOneDoc("Hotel", { slug: body.slug }, ["hotels"], 0);
+    if (!hotel || Object.keys(hotel).length === 0) {
+      return Response.json(
+        { success: false, message: "Hotel not found" },
+        { status: 404 },
+      );
+    }
 
     const bookingData = await HotelBooking.findOne({
       hotelId: strToObjectId(hotel._id),

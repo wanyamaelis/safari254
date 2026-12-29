@@ -22,7 +22,12 @@ import {
 import { useRouter } from "next/navigation";
 
 import { addDays, format } from "date-fns";
-import { cn, isDateObjValid, objDeepCompare } from "@/lib/utils";
+import {
+  cn,
+  decodeRouteParam,
+  isDateObjValid,
+  objDeepCompare,
+} from "@/lib/utils";
 import { Skeleton } from "../ui/skeleton";
 import Counter from "../local-ui/Counter";
 import validateHotelSearchParams from "@/lib/zodSchemas/hotelSearchParams";
@@ -252,7 +257,7 @@ function SearchStaysForm({ params = {} }) {
   }
   function getSearchStateParams() {
     const p = params?.hotelSearchParams || {};
-    const searchParams = new URLSearchParams(decodeURIComponent(p));
+    const searchParams = new URLSearchParams(decodeRouteParam(p));
     const validateHotelFormData = validateHotelSearchParams(
       Object.fromEntries(searchParams),
     );

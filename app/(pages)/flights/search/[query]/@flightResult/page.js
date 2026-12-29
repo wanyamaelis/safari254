@@ -5,6 +5,7 @@ import { getUserDetails } from "@/lib/services/user";
 import { getFlights } from "@/lib/services/flights";
 import {
   airportStrToObject,
+  decodeRouteParam,
   parseFlightSearchParams,
   passengerStrToObject,
 } from "@/lib/utils";
@@ -18,7 +19,7 @@ import { auth } from "@/lib/auth";
 import extractFilterObjFromSearchParams from "@/lib/helpers/flights/extractFilterObjFromSearchParams";
 import validateFlightSearchFilter from "@/lib/zodSchemas/flightSearchFilterValidation";
 async function FlightResultPage({ params }) {
-  const decoded = decodeURIComponent(params.query);
+  const decoded = decodeRouteParam(params.query);
   const pObj = Object.fromEntries(new URLSearchParams(decoded));
 
   const { success, errors, data } = validateFlightSearchParams(pObj);

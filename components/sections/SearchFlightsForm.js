@@ -22,6 +22,7 @@ import {
   airportObjectToStr,
   objDeepCompare,
   parseFlightSearchParams,
+  decodeRouteParam,
 } from "@/lib/utils";
 import validateFlightSearchParams from "@/lib/zodSchemas/flightSearchParams";
 import { addDays, format } from "date-fns";
@@ -281,7 +282,7 @@ function SearchFlightsForm({ params = {} }) {
     return state === "{}" ? { errors: {} } : flightFormData;
   }
   function getSearchStateParams() {
-    const p = new URLSearchParams(decodeURIComponent(params?.query));
+    const p = new URLSearchParams(decodeRouteParam(params?.query));
     const objP = Object.fromEntries(p);
     const validateFlightForm = validateFlightSearchParams(objP);
 
