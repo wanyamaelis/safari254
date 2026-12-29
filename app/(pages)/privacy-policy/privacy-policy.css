@@ -1,33 +1,27 @@
-#privacy-policy-container h1,#privacy-policy-container h2,#privacy-policy-container h3{
-  @apply font-bold
+#privacy-policy-container h1, #privacy-policy-container h2, #privacy-policy-container h3 {
+  @apply font-bold text-[#003580];
 }
-#privacy-policy-container *{
-  @apply py-1
+#privacy-policy-container {
+  @apply text-sm leading-relaxed text-[#1a1a1a];
 }
-#privacy-policy-container h1{
-  @apply text-3xl
+#privacy-policy-container h1 {
+  @apply text-2xl;
 }
-#privacy-policy-container h2{
-  @apply text-2xl
+#privacy-policy-container h2 {
+  @apply mt-6 mb-2 text-lg;
 }
-#privacy-policy-container h3{
-  @apply text-lg
+#privacy-policy-container h3 {
+  @apply mt-4 mb-1 text-base text-[#1a1a1a];
 }
-
-#privacy-policy-container h1~h2, #privacy-policy-container h1~* {
-  @apply indent-4
+#privacy-policy-container p {
+  @apply mb-2;
 }
-#privacy-policy-container h2~*{
-  @apply indent-8
+#privacy-policy-container ol {
+  @apply mb-3 list-disc pl-6;
 }
-#privacy-policy-container h3~ol{
-  @apply indent-12
+#privacy-policy-container li::marker {
+  @apply text-[#006ce4];
 }
-
-#privacy-policy-container li::before{
-  content: "-";
-  margin-right: 8px;
-}
-#privacy-policy-container li>ol{
-  @apply pl-5
+#privacy-policy-container a {
+  @apply font-semibold text-[#006ce4] hover:underline;
 }

@@ -69,12 +69,12 @@ export default async function Stays() {
 }
 function Empty() {
   return (
-    <div className="flex h-[300px] items-center justify-center rounded-xl border bg-gray-50 p-6 text-gray-700 shadow-inner">
+    <div className="flex h-[300px] items-center justify-center rounded-lg border border-[#e7e7e7] bg-white p-6 text-center shadow-xs">
       <div>
-        <div className="mb-3 text-center text-2xl font-semibold">
-          No Hotel Bookings
+        <div className="mb-2 text-lg font-bold text-[#003580]">
+          No hotel bookings yet
         </div>
-        <p className="text-center text-base">
+        <p className="text-sm text-[#595959]">
           You haven&apos;t booked any hotel yet.
         </p>
       </div>

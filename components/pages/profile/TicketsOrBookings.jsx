@@ -21,38 +21,43 @@ export async function TicketsOrBookings() {
 
   return (
     <>
-      <div className="flex items-center justify-between">
-        <h1 className="mb-[16px] text-[2rem] font-bold">Tickets/Bookings</h1>
-        <select className="h-min bg-transparent p-0 text-[0.875rem] font-semibold">
-          <option value="all">All</option>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-[#003580]">Your bookings</h2>
+          <p className="text-sm text-[#595959]">
+            All your flight tickets and stay reservations in one place.
+          </p>
+        </div>
+        <select className="h-10 rounded-md border border-[#e7e7e7] bg-white px-3 text-sm font-medium text-[#1a1a1a] focus:outline-none focus:ring-2 focus:ring-[#006ce4]">
+          <option value="all">All bookings</option>
           <option value="upcoming">Upcoming</option>
           <option value="past">Past</option>
         </select>
       </div>
-      <div className="mb-[16px] flex items-center gap-[24px] rounded-[12px]">
+      <div className="mb-4 flex items-center gap-6">
         <Tabs defaultValue="flights" className="w-full">
-          <TabsList className="mb-4 flex h-auto flex-col justify-start bg-white p-0 shadow-md xsm:flex-row">
+          <TabsList className="mb-4 flex h-auto w-full flex-col justify-start gap-1 rounded-lg border border-[#e7e7e7] bg-white p-1 shadow-xs sm:w-fit sm:flex-row">
             <TabsTrigger
               value="flights"
-              className="h-[48px] w-full grow gap-2 py-5 font-bold md:h-[60px]"
+              className="h-10 w-full gap-2 rounded-md px-5 font-bold text-[#003580] data-[state=active]:bg-[#ebf3ff] data-[state=active]:text-[#006ce4] sm:w-auto"
             >
               <Image
-                width={24}
-                height={24}
+                width={20}
+                height={20}
                 src={"/icons/airplane-filled.svg"}
-                alt="airplane_icon"
+                alt=""
               />
               <span>Flights</span>
             </TabsTrigger>
             <TabsTrigger
               value="stays"
-              className="h-[48px] w-full grow gap-2 py-5 font-bold md:h-[60px]"
+              className="h-10 w-full gap-2 rounded-md px-5 font-bold text-[#003580] data-[state=active]:bg-[#ebf3ff] data-[state=active]:text-[#006ce4] sm:w-auto"
             >
               <Image
-                width={24}
-                height={24}
+                width={20}
+                height={20}
                 src={"/icons/bed-filled.svg"}
-                alt="airplane_icon"
+                alt=""
               />
               <span>Stays</span>
             </TabsTrigger>
@@ -167,9 +172,9 @@ export async function TicketsOrBookings() {
 }
 function NoBookingFound({ message }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-4 rounded-xl bg-gray-50 p-6 text-gray-700 shadow-inner">
-      <div className="text-2xl font-semibold">No Bookings yet</div>
-      <div className="max-w-md text-center text-base">{message}</div>
+    <div className="flex flex-col items-center justify-center gap-2 rounded-lg border border-[#e7e7e7] bg-white p-10 text-center">
+      <div className="text-lg font-bold text-[#003580]">No bookings yet</div>
+      <div className="max-w-md text-sm text-[#595959]">{message}</div>
     </div>
   );
 }

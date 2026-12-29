@@ -6,23 +6,26 @@ import SavedCards from "./SavedCards";
 
 export function ProfileData({ userDetails, tab }) {
   return (
-    <Tabs className="w-full bg-transparent p-0" defaultValue={tab || "account"}>
-      <TabsList className="mb-4 flex h-auto flex-col justify-start gap-1 bg-transparent bg-white p-0 shadow-md xsm:flex-row">
+    <Tabs
+      className="mt-8 w-full bg-transparent p-0"
+      defaultValue={tab || "account"}
+    >
+      <TabsList className="mb-5 flex h-auto w-full flex-col justify-start gap-1 rounded-lg border border-[#e7e7e7] bg-white p-1 shadow-xs sm:w-fit sm:flex-row">
         <TabsTrigger
           value="account"
-          className="h-[48px] w-full grow gap-2 font-bold md:h-[60px]"
+          className="h-10 w-full rounded-md px-4 font-bold text-[#003580] data-[state=active]:bg-[#ebf3ff] data-[state=active]:text-[#006ce4] sm:w-auto"
         >
           Account
         </TabsTrigger>
         <TabsTrigger
           value="tickets/bookings"
-          className="h-[48px] w-full grow gap-2 font-bold max-xsm:text-wrap md:h-[60px]"
+          className="h-10 w-full rounded-md px-4 font-bold text-[#003580] data-[state=active]:bg-[#ebf3ff] data-[state=active]:text-[#006ce4] sm:w-auto"
         >
           Tickets / Bookings
         </TabsTrigger>
         <TabsTrigger
           value="payment_methods"
-          className="h-[48px] w-full grow gap-2 font-bold max-xsm:text-wrap md:h-[60px]"
+          className="h-10 w-full rounded-md px-4 font-bold text-[#003580] data-[state=active]:bg-[#ebf3ff] data-[state=active]:text-[#006ce4] sm:w-auto"
         >
           Payment Methods
         </TabsTrigger>
