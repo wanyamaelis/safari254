@@ -1,40 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
+import { getHomepagePropertyTypes } from "@/lib/services/homepage";
 
-const propertyTypes = [
-  {
-    name: "Luxury Safari Lodges",
-    count: "420 lodges",
-    image: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=800&auto=format&fit=crop&q=80",
-    href: "/hotels",
-  },
-  {
-    name: "Tented Wilderness Camps",
-    count: "385 camps",
-    image: "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&auto=format&fit=crop&q=80",
-    href: "/hotels",
-  },
-  {
-    name: "Private Game Reserves",
-    count: "140 reserves",
-    image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&auto=format&fit=crop&q=80",
-    href: "/hotels",
-  },
-  {
-    name: "Safari Villas & Retreats",
-    count: "215 villas",
-    image: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format&fit=crop&q=80",
-    href: "/hotels",
-  },
-  {
-    name: "Eco Bush Camps",
-    count: "95 camps",
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80",
-    href: "/hotels",
-  },
-];
+export async function BrowsePropertyTypes() {
+  const propertyTypes = await getHomepagePropertyTypes();
 
-export function BrowsePropertyTypes() {
   return (
     <section className="space-y-4">
       <div>

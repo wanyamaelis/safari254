@@ -1,0 +1,240 @@
+export const DEFAULT_SAFARI_DESTINATIONS = [
+  {
+    id: "dest-maasai-mara",
+    name: "Maasai Mara National Reserve",
+    city: "Maasai Mara",
+    country: "Kenya",
+    region: "Narok County, East Africa",
+    category: "Great Migration",
+    badge: "Most Popular",
+    image:
+      "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.9,
+    ratingLabel: "Exceptional",
+    reviewsCount: 742,
+    startingPrice: 320,
+    bestSeason: "Jul – Oct (Migration Peak)",
+    tagline:
+      "Home to the Great Migration, dramatic Mara River crossings, and Africa's densest lion prides.",
+    highlights: [
+      "Great Wildebeest Migration",
+      "Hot Air Balloon Safari at Sunrise",
+      "Maasai Cultural Village Visits",
+      "Big Five Game Drives",
+    ],
+    verifiedLodges: 48,
+  },
+  {
+    id: "dest-serengeti",
+    name: "Serengeti National Park",
+    city: "Serengeti",
+    country: "Tanzania",
+    region: "Mara & Simiyu, East Africa",
+    category: "Great Migration",
+    badge: "UNESCO Heritage",
+    image:
+      "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.8,
+    ratingLabel: "Exceptional",
+    reviewsCount: 684,
+    startingPrice: 380,
+    bestSeason: "Dec – Mar (Calving) & Jun – Oct",
+    tagline:
+      "Endless golden savanna horizons, predator-prey dramas, and legendary granite kopjes.",
+    highlights: [
+      "Endless Savanna Plains",
+      "Cheetah & Leopard Tracking",
+      "Luxury Tented Glamping",
+      "Ngorongoro Crater Access",
+    ],
+    verifiedLodges: 62,
+  },
+  {
+    id: "dest-kruger",
+    name: "Greater Kruger & Sabi Sand",
+    city: "Kruger",
+    country: "South Africa",
+    region: "Mpumalanga & Limpopo",
+    category: "Big Five",
+    badge: "Premier Luxury",
+    image:
+      "https://images.unsplash.com/photo-1534177616072-ef7dc120449d?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.7,
+    ratingLabel: "Exceptional",
+    reviewsCount: 590,
+    startingPrice: 295,
+    bestSeason: "May – Sep (Dry Wildlife Season)",
+    tagline:
+      "World-renowned private game reserves with intimate leopard sightings and 5-star treehouses.",
+    highlights: [
+      "Off-Road Open 4x4 Game Drives",
+      "Private Bush Plunge Pools",
+      "Nocturnal Night Trackers",
+      "Gourmet Boma Dinners Under Stars",
+    ],
+    verifiedLodges: 75,
+  },
+  {
+    id: "dest-okavango",
+    name: "Okavango Delta Wilderness",
+    city: "Okavango",
+    country: "Botswana",
+    region: "North-West District",
+    category: "Waterways",
+    badge: "Wild Sanctuary",
+    image:
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.8,
+    ratingLabel: "Exceptional",
+    reviewsCount: 418,
+    startingPrice: 460,
+    bestSeason: "Jun – Oct (High Flood Season)",
+    tagline:
+      "Glide through pristine labyrinth waterways in wooden mokoro canoes past elephants and hippos.",
+    highlights: [
+      "Mokoro Dugout Canoe Expeditions",
+      "Scenic Helicopter Bush Flights",
+      "Wilderness Island Walking Safaris",
+      "Chief's Island Predator Haven",
+    ],
+    verifiedLodges: 34,
+  },
+  {
+    id: "dest-bwindi",
+    name: "Bwindi Impenetrable Forest",
+    city: "Bwindi",
+    country: "Uganda",
+    region: "Kanungu & Kisoro",
+    category: "Primates",
+    badge: "Rare Experience",
+    image:
+      "https://images.unsplash.com/photo-1551972251-12070d63502a?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.9,
+    ratingLabel: "Exceptional",
+    reviewsCount: 382,
+    startingPrice: 510,
+    bestSeason: "Jun – Aug & Dec – Feb",
+    tagline:
+      "Intimate, heart-stirring encounters with wild mountain gorilla families in ancient misty rainforests.",
+    highlights: [
+      "Mountain Gorilla Tracking Permits",
+      "Lush Primeval Rainforest Canopy",
+      "Batwa Cultural Heritage Encounters",
+      "Eco-Luxury Rainforest Lodges",
+    ],
+    verifiedLodges: 28,
+  },
+  {
+    id: "dest-amboseli",
+    name: "Amboseli National Park",
+    city: "Amboseli",
+    country: "Kenya",
+    region: "Kajiado County",
+    category: "Big Five",
+    badge: "Iconic Views",
+    image:
+      "https://images.unsplash.com/photo-1575550959106-5a7defe28b56?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.6,
+    ratingLabel: "Wonderful",
+    reviewsCount: 450,
+    startingPrice: 270,
+    bestSeason: "Jun – Oct & Jan – Feb",
+    tagline:
+      "Massive free-ranging elephant herds walking in front of snow-capped Mount Kilimanjaro.",
+    highlights: [
+      "Kilimanjaro Panoramic Backdrops",
+      "Legendary Giant Tusker Elephants",
+      "Observation Hill Sunset Overlook",
+      "Enkongo Narok Wetland Birds",
+    ],
+    verifiedLodges: 39,
+  },
+  {
+    id: "dest-ngorongoro",
+    name: "Ngorongoro Conservation Area",
+    city: "Ngorongoro",
+    country: "Tanzania",
+    region: "Arusha Region",
+    category: "Big Five",
+    badge: "World Wonder",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.7,
+    ratingLabel: "Exceptional",
+    reviewsCount: 512,
+    startingPrice: 360,
+    bestSeason: "Year-Round Wildlife Viewing",
+    tagline:
+      "Descend into an ancient intact volcanic caldera teeming with 25,000 animals and endangered black rhinos.",
+    highlights: [
+      "Intact Volcanic Caldera Floor",
+      "Critically Endangered Black Rhinos",
+      "Lake Magadi Pink Flamingo Flocks",
+      "Olduvai Gorge Cradle of Humankind",
+    ],
+    verifiedLodges: 31,
+  },
+  {
+    id: "dest-chobe",
+    name: "Chobe National Park",
+    city: "Chobe",
+    country: "Botswana",
+    region: "Kasane, Northern Botswana",
+    category: "Waterways",
+    badge: "Elephant Capital",
+    image:
+      "https://images.unsplash.com/photo-1549366021-9f761d450615?w=1200&auto=format&fit=crop&q=80",
+    rating: 9.5,
+    ratingLabel: "Wonderful",
+    reviewsCount: 395,
+    startingPrice: 310,
+    bestSeason: "May – Oct (Riverfront Peak)",
+    tagline:
+      "World's largest elephant concentrations and spectacular sunset game-viewing river cruises.",
+    highlights: [
+      "Chobe River Sunset Wildlife Boat Cruises",
+      "120,000+ Kalahari Elephants",
+      "Close Victoria Falls Proximity",
+      "Lion Prides along Riverbanks",
+    ],
+    verifiedLodges: 36,
+  },
+];
+
+export const DEFAULT_PROPERTY_TYPES = [
+  {
+    name: "Luxury Safari Lodges",
+    count: "420 lodges",
+    image:
+      "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=800&auto=format&fit=crop&q=80",
+    href: "/hotels",
+  },
+  {
+    name: "Tented Wilderness Camps",
+    count: "385 camps",
+    image:
+      "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&auto=format&fit=crop&q=80",
+    href: "/hotels",
+  },
+  {
+    name: "Private Game Reserves",
+    count: "140 reserves",
+    image:
+      "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=800&auto=format&fit=crop&q=80",
+    href: "/hotels",
+  },
+  {
+    name: "Safari Villas & Retreats",
+    count: "215 villas",
+    image:
+      "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&auto=format&fit=crop&q=80",
+    href: "/hotels",
+  },
+  {
+    name: "Eco Bush Camps",
+    count: "95 camps",
+    image:
+      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800&auto=format&fit=crop&q=80",
+    href: "/hotels",
+  },
+];
