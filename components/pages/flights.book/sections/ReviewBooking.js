@@ -181,6 +181,7 @@ const ReviewBooking = ({
       return;
     }
 
+    setFormsError({});
     setPDetails(passengers);
     setPreferences(preferences);
 

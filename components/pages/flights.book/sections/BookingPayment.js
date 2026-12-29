@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
+import { getBaseUrl } from "@/lib/baseUrl";
 export default function BookingPayment({ flightNumber, flightDateTimestamp }) {
   const router = useRouter();
   const {
@@ -15,7 +16,7 @@ export default function BookingPayment({ flightNumber, flightDateTimestamp }) {
     error: flightBookingError,
     retry: flightBookingRetry,
   } = useFetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/get_reserved_flight`,
+    `${getBaseUrl()}/api/user/get_reserved_flight`,
     {
       method: "POST",
       contentType: "application/json",
@@ -26,7 +27,7 @@ export default function BookingPayment({ flightNumber, flightDateTimestamp }) {
     },
   );
   const { data, loading, error, retry } = useFetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/stripe/create_flight_booking_payment_intent`,
+    `${getBaseUrl()}/api/stripe/create_flight_booking_payment_intent`,
     {
       method: "POST",
       contentType: "application/json",
@@ -39,7 +40,7 @@ export default function BookingPayment({ flightNumber, flightDateTimestamp }) {
   async function middleware(next = async () => {}) {
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/get_reserved_flight`,
+        `${getBaseUrl()}/api/user/get_reserved_flight`,
         {
           method: "POST",
           body: JSON.stringify({

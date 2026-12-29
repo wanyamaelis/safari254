@@ -3,13 +3,14 @@ import { HotelResultCard } from "@/components/pages/hotels.search/ui/HotelResult
 export function FavouriteHotelsSection({ favouriteHotels }) {
   if (favouriteHotels.length < 1) {
     return (
-      <h1
-        className={
-          "h-full rounded-md bg-white py-20 text-center text-[1.25rem] font-semibold text-secondary shadow-md"
-        }
-      >
-        No favourite hotels
-      </h1>
+      <div className="rounded-lg border border-[#e7e7e7] bg-white px-6 py-16 text-center shadow-xs">
+        <h2 className="text-lg font-bold text-[#003580]">
+          No favourite stays yet
+        </h2>
+        <p className="mt-1 text-sm text-[#595959]">
+          Tap the heart on any lodge or hotel to save it here for later.
+        </p>
+      </div>
     );
   }
   return (

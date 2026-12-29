@@ -62,15 +62,15 @@ describe("Create operation DB tests", () => {
       const modelName = "User";
       const data = {
         email: "YkKQV@example.com",
-        firstname: "John Doe",
-        lastname: "Doe",
+        firstName: "John Doe",
+        lastName: "Doe",
         profileImage: "https://example.com/image.jpg",
         age: 30, // This key is not in the schema
         gender: "Male", // This key is not in the schema
       };
 
       await expect(createOneDoc(modelName, data)).rejects.toThrowError(
-        `The following keys are not allowed: age, gender,\n Only firstname, lastname, email, emails, profileImage, coverImage, emailVerifiedAt, phone, address, dateOfBirth, likes, searchHistory are allowed`,
+        `The following keys are not allowed: age, gender,\n Only firstName, lastName, email, emails, profileImage, coverImage, emailVerifiedAt, phoneNumbers, address, dateOfBirth, customerId, flights, hotels, rewardPoints are allowed`,
       );
     });
 
@@ -78,25 +78,23 @@ describe("Create operation DB tests", () => {
       const modelName = "User";
       const data = {
         // email: "YkKQV@example.com", required and not have default value
-        firstname: "John", // required and not have default value
-        lastname: "Doe",
+        firstName: "John", // required and not have default value
+        lastName: "Doe",
         profileImage: "https://example.com/image.jpg",
         // emailVerified: Date.now(), not required
       };
 
-      try {
-        await createOneDoc(modelName, data);
-      } catch (error) {
-        expect(error).toBeInstanceOf(mongoose.Error.ValidationError);
-      }
+      await expect(createOneDoc(modelName, data)).rejects.toBeInstanceOf(
+        mongoose.Error.ValidationError,
+      );
     });
 
     test("Testing if error is thrown when wrong data type is passed in a key", async () => {
       const modelName = "User";
       const data = {
         email: "YkKQV@example.com",
-        firstname: { name: "John Doe" }, // name should be a string
-        lastname: "Doe",
+        firstName: { name: "John Doe" }, // name should be a string
+        lastName: "Doe",
         profileImage: "https://example.com/image.jpg", // image should be a string
       };
       await expect(createOneDoc(modelName, data)).rejects.toThrowError();
@@ -108,8 +106,8 @@ describe("Create operation DB tests", () => {
       const modelName = "User";
       const data = {
         email: "YkKQV@example.com",
-        firstname: "John",
-        lastname: "Doe",
+        firstName: "John",
+        lastName: "Doe",
         profileImage: "https://example.com/image.jpg",
       };
       const result = await createOneDoc(modelName, data);

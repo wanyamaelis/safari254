@@ -122,6 +122,7 @@ function ContinueBtn({ setErrors, setNextStep }) {
           setErrors(passengersDetailsErrors);
           return;
         }
+        setErrors({});
         setNextStep();
         setTimeout(() => {
           window.scrollTo({ top: 0, behavior: "smooth" });

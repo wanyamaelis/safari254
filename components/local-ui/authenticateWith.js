@@ -6,7 +6,13 @@ import Image from "next/image";
 import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
 
+// Social providers are not configured in this deployment, so the buttons below
+// have no action wired up. Render nothing instead of dead sign-in buttons.
 export function AuthenticateWith({ message }) {
+  return null;
+}
+
+function LegacyAuthenticateWith({ message }) {
   return (
     <>
       <div className="relative h-auto">

@@ -152,12 +152,19 @@ export default async function FavouritesPage() {
   }
 
   return (
-    <main className={"mx-auto mb-[90px] w-[95%] sm:w-[90%]"}>
-      <h1 className={"my-10 text-[2rem] font-bold"}>Favourites</h1>
-      <FavouritesFlightAndPlacesTab
-        favouriteFlights={favouriteFlights}
-        favouriteHotels={favouriteHotels}
-      />
+    <main className="min-h-screen bg-[#f5f7fa] pb-16">
+      <div className="mx-auto w-[95%] max-w-7xl pt-6">
+        <div className="mb-5">
+          <h1 className="text-3xl font-bold text-[#003580]">Favourites</h1>
+          <p className="mt-1 text-sm text-[#595959]">
+            Your saved flights and stays, ready when you are.
+          </p>
+        </div>
+        <FavouritesFlightAndPlacesTab
+          favouriteFlights={favouriteFlights}
+          favouriteHotels={favouriteHotels}
+        />
+      </div>
     </main>
   );
 }

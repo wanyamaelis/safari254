@@ -9,6 +9,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useToast } from "@/components/ui/use-toast";
 import routes from "@/data/routes.json";
+import { getBaseUrl } from "@/lib/baseUrl";
 export function VerifyCodeForm() {
   const submitBtnRef = useRef();
   const { toast } = useToast();
@@ -55,7 +56,7 @@ export function VerifyCodeForm() {
     submitBtnRef.current.disabled = true;
     const formData = new FormData(e.target);
     const res = await fetch(
-      process.env.NEXT_PUBLIC_BASE_URL +
+      getBaseUrl() +
         "/api/verify?p_reset_v_token=" +
         formData.get("p_reset_v_token") || "null",
       { method: "GET" }

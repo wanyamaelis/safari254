@@ -8,21 +8,25 @@ export function FavouritesFlightAndPlacesTab({
 }) {
   return (
     <Tabs defaultValue={"flights"} className={"w-full"}>
-      <TabsList
-        className={"mb-6 flex h-auto flex-col gap-4 bg-transparent sm:flex-row"}
-      >
-        <TabsTrigger value="flights">
+      <TabsList className="mb-6 flex h-auto w-full flex-col gap-1 rounded-lg border border-[#e7e7e7] bg-white p-1 shadow-xs sm:w-fit sm:flex-row">
+        <TabsTrigger
+          value="flights"
+          className="h-auto rounded-md px-4 py-2 text-[#003580] data-[state=active]:bg-[#ebf3ff] data-[state=active]:text-[#006ce4]"
+        >
           <div className="text-left">
-            <p className="text-base font-semibold">Flights</p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm font-bold">Flights</p>
+            <p className="text-xs font-medium opacity-70">
               {favouriteFlights.length} marked
             </p>
           </div>
         </TabsTrigger>
-        <TabsTrigger value="hotels">
+        <TabsTrigger
+          value="hotels"
+          className="h-auto rounded-md px-4 py-2 text-[#003580] data-[state=active]:bg-[#ebf3ff] data-[state=active]:text-[#006ce4]"
+        >
           <div className="text-left">
-            <p className="text-base font-semibold">Hotels</p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm font-bold">Stays</p>
+            <p className="text-xs font-medium opacity-70">
               {favouriteHotels.length} marked
             </p>
           </div>

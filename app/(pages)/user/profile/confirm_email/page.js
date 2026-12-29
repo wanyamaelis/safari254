@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { CheckCircle, AlertCircle } from "lucide-react";
 import DeleteLocalStorageAndCookies from "./_deleteLocalStorageAndCookies";
+import { getBaseUrl } from "@/lib/baseUrl";
 
 export default async function ConfirmEmailPage({ searchParams }) {
   const token = searchParams?.token;
@@ -10,7 +11,7 @@ export default async function ConfirmEmailPage({ searchParams }) {
   }
 
   const res = await fetch(
-    `${process.env.API_URL}/api/confirm_email?token=${token}`,
+    `${getBaseUrl()}/api/confirm_email?token=${encodeURIComponent(token)}`,
     {
       cache: "no-store",
     },

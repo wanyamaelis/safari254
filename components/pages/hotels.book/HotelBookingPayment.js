@@ -9,6 +9,7 @@ import { toast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
+import { getBaseUrl } from "@/lib/baseUrl";
 import { useState } from "react";
 import { confirmHotelBookingCashAction } from "@/lib/actions/confirmHotelBookingAction";
 export default function HotelBookingPayment({
@@ -24,7 +25,7 @@ export default function HotelBookingPayment({
     error: hotelBookingError,
     retry: hotelBookingRetry,
   } = useFetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/get_reserved_hotel`,
+    `${getBaseUrl()}/api/user/get_reserved_hotel`,
     {
       method: "POST",
       contentType: "application/json",
@@ -37,7 +38,7 @@ export default function HotelBookingPayment({
   );
 
   const { data, loading, error, retry } = useFetch(
-    `${process.env.NEXT_PUBLIC_BASE_URL}/api/stripe/create_hotel_booking_payment_intent`,
+    `${getBaseUrl()}/api/stripe/create_hotel_booking_payment_intent`,
     {
       method: "POST",
       contentType: "application/json",
@@ -51,7 +52,7 @@ export default function HotelBookingPayment({
   async function middleware(next = async () => {}) {
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/get_reserved_hotel`,
+        `${getBaseUrl()}/api/user/get_reserved_hotel`,
         {
           method: "POST",
           body: JSON.stringify({

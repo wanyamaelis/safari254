@@ -3,13 +3,14 @@ import { FlightResultCard } from "@/components/pages/flights.search/ui/FlightRes
 export function FavouriteFlightListSection({ favouriteFlights }) {
   if (favouriteFlights.length < 1) {
     return (
-      <h1
-        className={
-          "h-full rounded-md bg-white py-20 text-center text-[1.25rem] font-semibold text-secondary shadow-md"
-        }
-      >
-        No favourite flights
-      </h1>
+      <div className="rounded-lg border border-[#e7e7e7] bg-white px-6 py-16 text-center shadow-xs">
+        <h2 className="text-lg font-bold text-[#003580]">
+          No favourite flights yet
+        </h2>
+        <p className="mt-1 text-sm text-[#595959]">
+          Tap the heart on any flight to save it here for later.
+        </p>
+      </div>
     );
   }
   return (

@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { getBaseUrl } from "@/lib/baseUrl";
 import { DatePicker } from "@/components/local-ui/DatePicker";
 import { HotelDestinationPopover } from "@/components/local-ui/HotelDestinationPopover";
 import {
@@ -314,7 +315,7 @@ function SearchStaysForm({ params = {} }) {
             isLoading={isFormLoading}
             className={"h-full w-full rounded-[8px] border-0 py-4 pl-4"}
             fetchInputs={{
-              url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/hotels/available_places`,
+              url: `${getBaseUrl()}/api/hotels/available_places`,
               searchParamsName: "searchQuery",
               method: "GET",
             }}

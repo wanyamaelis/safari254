@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { getBaseUrl } from "@/lib/baseUrl";
 
 import { Button } from "@/components/ui/button";
 import { DatePicker } from "../local-ui/DatePicker";
@@ -138,7 +139,7 @@ function SearchFlightsForm({ params = {} }) {
 
       try {
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_BASE_URL}/api/flights/available_flight_date_range`,
+          `${getBaseUrl()}/api/flights/available_flight_date_range`,
           {
             method: "GET",
             next: { revalidate: 60, tags: ["flightDateRange"] },
@@ -391,7 +392,7 @@ function SearchFlightsForm({ params = {} }) {
               )}
               isLoading={isFormLoading}
               fetchInputs={{
-                url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/flights/available_airports`,
+                url: `${getBaseUrl()}/api/flights/available_airports`,
                 method: "GET",
                 searchParamsName: "searchQuery",
                 next: { revalidate: 21600, tags: ["airports"] },
@@ -441,7 +442,7 @@ function SearchFlightsForm({ params = {} }) {
               )}
               isLoading={isFormLoading}
               fetchInputs={{
-                url: `${process.env.NEXT_PUBLIC_BASE_URL}/api/flights/available_airports`,
+                url: `${getBaseUrl()}/api/flights/available_airports`,
                 method: "GET",
                 next: { revalidate: 21600, tags: ["airports"] },
                 searchParamsName: "searchQuery",

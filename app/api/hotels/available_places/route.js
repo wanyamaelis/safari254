@@ -1,4 +1,5 @@
 import { Hotel } from "@/lib/db/models";
+import { connectToDB } from "@/lib/db/utilsDB";
 
 export async function GET(req) {
   const searchParams = Object.fromEntries(new URL(req.url).searchParams);
@@ -6,6 +7,8 @@ export async function GET(req) {
   const searchQuery = searchParams?.searchQuery;
 
   try {
+    await connectToDB();
+
     if (!searchQuery || searchQuery.trim() === "") {
       const hotels = await Hotel.find({})
         .limit(limit)

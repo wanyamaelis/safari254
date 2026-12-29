@@ -22,22 +22,24 @@ export default async function ProfilePage({ searchParams }) {
     const userDetails = await getUserDetails(session?.user?.id);
 
     return (
-      <main className={"mx-auto mb-[90px] w-[95%] sm:w-[90%]"}>
-        <ProfileImages
-          avatar={userDetails.profileImage}
-          cover={userDetails.coverImage}
-          name={userDetails.firstName + " " + userDetails.lastName}
-          email={userDetails.email}
-        />
-        <ProfileData
-          tab={searchParams?.tab}
-          userDetails={{
-            ...userDetails,
-            dateOfBirth: userDetails.dateOfBirth
-              ? format(userDetails.dateOfBirth, "dd MMM yyyy")
-              : null,
-          }}
-        />
+      <main className="min-h-screen bg-[#f5f7fa] pb-16">
+        <div className="mx-auto w-[95%] max-w-7xl pt-6">
+          <ProfileImages
+            avatar={userDetails.profileImage}
+            cover={userDetails.coverImage}
+            name={userDetails.firstName + " " + userDetails.lastName}
+            email={userDetails.email}
+          />
+          <ProfileData
+            tab={searchParams?.tab}
+            userDetails={{
+              ...userDetails,
+              dateOfBirth: userDetails.dateOfBirth
+                ? format(userDetails.dateOfBirth, "dd MMM yyyy")
+                : null,
+            }}
+          />
+        </div>
       </main>
     );
   }

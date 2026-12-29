@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { buildHotelSearchUrl } from "@/lib/helpers/hotels/buildHotelSearchUrl";
 import {
   MapPin,
   ArrowRight,
@@ -39,7 +40,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 4210,
     badge: "Genius Deal",
     tagline: "Eiffel Tower, world-class art, and romantic cafe terraces",
-    dealsUrl: "/hotels/search?city=Paris&country=France&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "Paris", country: "France" }),
   },
   {
     id: "dest-tokyo",
@@ -59,7 +60,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 5120,
     badge: "Trending",
     tagline: "Futuristic skyscrapers, historic temples, and exquisite cuisine",
-    dealsUrl: "/hotels/search?city=Tokyo&country=Japan&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "Tokyo", country: "Japan" }),
   },
   {
     id: "dest-rome",
@@ -79,7 +80,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 3840,
     badge: "Top Rated",
     tagline: "Ancient wonders, Renaissance piazzas, and authentic pasta",
-    dealsUrl: "/hotels/search?city=Rome&country=Italy&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "Rome", country: "Italy" }),
   },
   {
     id: "dest-new-york",
@@ -99,7 +100,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 6890,
     badge: "Genius Deal",
     tagline: "Times Square, Broadway theaters, and Central Park tranquility",
-    dealsUrl: "/hotels/search?city=New+York&country=United+States&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "New York", country: "United States" }),
   },
   {
     id: "dest-bali",
@@ -119,7 +120,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 4560,
     badge: "Best Value",
     tagline: "Pristine beaches, lush volcanic landscapes, and tranquil retreats",
-    dealsUrl: "/hotels/search?city=Bali&country=Indonesia&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "Bali", country: "Indonesia" }),
   },
   {
     id: "dest-london",
@@ -139,7 +140,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 5740,
     badge: "Genius Deal",
     tagline: "Historic palaces, West End shows, and iconic royal landmarks",
-    dealsUrl: "/hotels/search?city=London&country=United+Kingdom&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "London", country: "United Kingdom" }),
   },
   {
     id: "dest-dubai",
@@ -159,7 +160,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 4180,
     badge: "Luxury Deals",
     tagline: "Burj Khalifa, opulent shopping, desert safaris, and beach clubs",
-    dealsUrl: "/hotels/search?city=Dubai&country=United+Arab+Emirates&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "Dubai", country: "United Arab Emirates" }),
   },
   {
     id: "dest-barcelona",
@@ -179,7 +180,7 @@ const INITIAL_DESTINATIONS = [
     reviewCount: 3950,
     badge: "Top Pick",
     tagline: "Gaudi masterpieces, Mediterranean beachfront, and tapas culture",
-    dealsUrl: "/hotels/search?city=Barcelona&country=Spain&rooms=1&guests=2",
+    dealsUrl: buildHotelSearchUrl({ city: "Barcelona", country: "Spain" }),
   },
 ];
 
@@ -250,7 +251,10 @@ export function PopularDestinationsGrid() {
     setSelectedDestinationDeals({
       destination: destination.name,
       country: destination.country,
-      dealsUrl: destination.dealsUrl,
+      dealsUrl: buildHotelSearchUrl({
+        city: destination.name,
+        country: destination.country,
+      }),
       items: [],
     });
 
@@ -264,7 +268,10 @@ export function PopularDestinationsGrid() {
           setSelectedDestinationDeals({
             destination: destination.name,
             country: destination.country,
-            dealsUrl: destination.dealsUrl,
+            dealsUrl: buildHotelSearchUrl({
+              city: destination.name,
+              country: destination.country,
+            }),
             items: data.deals || [],
           });
         }

@@ -1,8 +1,10 @@
+import { getBaseUrl } from "@/lib/baseUrl";
+
 const emailDefaultData = {
   branding: {
     logoImageUrl:
       "https://s68ty.mjt.lu/img2/s68ty/fe3067a2-0454-440f-b497-bb6d88ee65c8/content",
-    baseUrl: process.env.NEXT_PUBLIC_BASE_URL,
+    baseUrl: getBaseUrl(),
   },
   socialIcons: {
     facebookIconUrl:
@@ -24,11 +26,11 @@ const emailDefaultData = {
     currentYear: new Date().getFullYear(),
     footerLinks: [
       {
-        url: `${process.env.NEXT_PUBLIC_BASE_URL}/privacy-policy`,
+        url: `${getBaseUrl()}/privacy-policy`,
         text: "Privacy Policy",
       },
       {
-        url: `${process.env.NEXT_PUBLIC_BASE_URL}/terms-and-conditions`,
+        url: `${getBaseUrl()}/terms-and-conditions`,
         text: "Terms & Conditions",
       },
     ],

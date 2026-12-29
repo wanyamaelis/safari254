@@ -21,7 +21,7 @@ export default async function HomePage() {
       <Nav session={session} type="home" />
 
       {/* Booking.com Signature Hero Banner (#003580) */}
-      <section className="bg-[#003580] text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8">
+      <section className="w-full bg-[#003580] text-white pt-8 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-3">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs">
             <Compass className="h-3.5 w-3.5 text-[#febb02]" />

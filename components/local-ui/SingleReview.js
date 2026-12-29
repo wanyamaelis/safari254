@@ -9,6 +9,7 @@ import { usePathname } from "next/navigation";
 import { useToast } from "../ui/use-toast";
 import avatarDefault from "@/public/icons/avatar-default.svg";
 import { RATING_SCALE } from "@/lib/constants";
+import { getBaseUrl } from "@/lib/baseUrl";
 
 import { Loader2 } from "lucide-react";
 import SingleReviewSkeleton from "./skeleton/SingleReviewSkeleton";
@@ -23,7 +24,7 @@ export function SingleReview({ review, session }) {
     const getUser = async () => {
       setIsLoading(true);
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/user/${review.reviewer}`,
+        `${getBaseUrl()}/api/user/${review.reviewer}`,
         {
           next: {
             revalidate: +process.env.NEXT_PUBLIC_REVALIDATION_TIME,

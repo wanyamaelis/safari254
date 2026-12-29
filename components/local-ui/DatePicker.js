@@ -19,11 +19,22 @@ export function DatePicker({
   maxDate = addYears(new Date(), 1),
   ...props
 }) {
+  const safeMinDate = isDateObjValid(minDate) ? new Date(minDate) : new Date();
+  const safeMaxDate = isDateObjValid(maxDate)
+    ? new Date(maxDate)
+    : addYears(new Date(), 1);
+
   const years = [];
 
-  for (let i = minDate.getFullYear(); i <= maxDate.getFullYear(); i++) {
+  for (let i = safeMinDate.getFullYear(); i <= safeMaxDate.getFullYear(); i++) {
     years.push(i);
   }
+
+  const openToDate = isDateObjValid(date)
+    ? new Date(date)
+    : safeMinDate > new Date()
+    ? safeMinDate
+    : new Date();
 
   const months = [
     "January",
@@ -83,8 +94,9 @@ export function DatePicker({
       selected={isDateObjValid(date) ? new Date(date) : ""}
       onChange={(selected) => handleChange(selected)}
       className={className}
-      minDate={minDate}
-      maxDate={maxDate}
+      minDate={safeMinDate}
+      maxDate={safeMaxDate}
+      openToDate={openToDate}
       {...props}
     />
   );

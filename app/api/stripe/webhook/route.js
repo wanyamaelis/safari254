@@ -9,6 +9,7 @@ import { flightBookingConfirmedEmailTemplate } from "@/lib/email/templates";
 import initStripe from "@/lib/paymentIntegration/stripe";
 import mongoose from "mongoose";
 import { revalidateTag } from "next/cache";
+import { getBaseUrl } from "@/lib/baseUrl";
 
 const stripe = initStripe();
 const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
@@ -111,7 +112,7 @@ export async function POST(req) {
             0,
           );
 
-          const baseUrl = process.env.NEXT_PUBLIC_BASE_URL;
+          const baseUrl = getBaseUrl();
 
           const { emailFlightDetails, emailBookingDetails } =
             processFlightBookingDataForEmail(flight, updatedBooking);

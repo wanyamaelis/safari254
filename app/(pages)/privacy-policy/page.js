@@ -1,11 +1,18 @@
 import "./privacy-policy.css";
 export default function PrivacyPolicyPage() {
   return (
+    <main className="min-h-screen bg-[#f5f7fa] pb-16">
+      <div className="mx-auto w-[95%] max-w-4xl pt-8">
+        <div className="mb-5">
+          <h1 className="text-3xl font-bold text-[#003580]">Privacy Policy</h1>
+          <p className="mt-1 text-sm text-[#595959]">
+            How Matson Safaris collects, uses and protects your information.
+          </p>
+        </div>
     <div
       id={"privacy-policy-container"}
-      className={"mx-auto w-[90%] lg:mb-[80px] mb-[40px] mt-5"}
+      className="rounded-lg border border-[#e7e7e7] bg-white p-6 shadow-xs sm:p-8"
     >
-      <h1>Privacy Policy</h1>
       <p>
         <strong>Effective Date: 2024-12-03</strong>
       </p>
@@ -144,5 +151,7 @@ export default function PrivacyPolicyPage() {
         .
       </p>
     </div>
+      </div>
+    </main>
   );
 }

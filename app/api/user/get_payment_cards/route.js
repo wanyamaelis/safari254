@@ -14,7 +14,7 @@ export async function GET() {
 
   if (!customerId) {
     const customer = await createCustomer({
-      name: user.name,
+      name: [user.firstName, user.lastName].filter(Boolean).join(" "),
       email: user.email,
     });
     customerId = customer.id;

@@ -74,11 +74,15 @@ export default async function HotelResultPage({ params }) {
           0,
         );
         const totalReviewsCount = reviews.length;
-        const rating = totalRatingsSum / totalReviewsCount;
-        const ratingScale = RATING_SCALE[Math.floor(rating)];
+        const rating = totalReviewsCount
+          ? totalRatingsSum / totalReviewsCount
+          : null;
+        const ratingScale =
+          rating !== null ? RATING_SCALE[Math.floor(rating)] : null;
 
         const filterRates = validatedFilters?.data?.rates || [];
         if (filterRates.length) {
+          if (rating === null) return null;
           const ratingFilter = filterRates.includes(`${Math.floor(rating)}`);
           if (!ratingFilter) return null;
         }
