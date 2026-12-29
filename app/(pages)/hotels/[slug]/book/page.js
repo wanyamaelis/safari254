@@ -10,11 +10,12 @@ import { HotelBookingSteps } from "@/components/pages/hotels.book/HotelBookingSt
 import { getHotel } from "@/lib/services/hotels";
 import validateHotelSearchParams from "@/lib/zodSchemas/hotelSearchParams";
 import { getUserDetails } from "@/lib/services/user";
+import { decodeRouteParam } from "@/lib/utils";
 
 export default async function HotelBookPage({ params }) {
   const session = await auth();
   const loggedIn = !!session?.user;
-  const slug = params.slug;
+  const slug = decodeRouteParam(params.slug);
 
   if (!loggedIn) {
     return (

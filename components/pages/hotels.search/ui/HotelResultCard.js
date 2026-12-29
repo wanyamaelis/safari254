@@ -82,7 +82,7 @@ export function HotelResultCard({
           <div>
             <Link
               target="_blank"
-              href={`${routes.hotels.path}/${slug}`}
+              href={`${routes.hotels.path}/${encodeURIComponent(slug)}`}
               className="text-lg md:text-xl font-bold text-[#006ce4] hover:text-[#003580] hover:underline transition-colors line-clamp-2"
             >
               {name}
@@ -179,7 +179,7 @@ export function HotelResultCard({
             {/* CTA Button */}
             <div className="mt-3">
               <Button asChild className="w-full bg-[#006ce4] hover:bg-[#0057b8] text-white font-bold rounded-[4px] text-sm h-10 px-4 shadow-xs">
-                <Link target="_blank" href={`${routes.hotels.path}/${slug}`} className="inline-flex items-center justify-center gap-1">
+                <Link target="_blank" href={`${routes.hotels.path}/${encodeURIComponent(slug)}`} className="inline-flex items-center justify-center gap-1">
                   <span>See availability</span>
                   <ChevronRight className="h-4 w-4" />
                 </Link>
