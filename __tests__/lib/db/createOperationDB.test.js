@@ -70,7 +70,7 @@ describe("Create operation DB tests", () => {
       };
 
       await expect(createOneDoc(modelName, data)).rejects.toThrowError(
-        `The following keys are not allowed: age, gender,\n Only firstName, lastName, email, emails, profileImage, coverImage, emailVerifiedAt, phoneNumbers, address, dateOfBirth, customerId, flights, hotels, rewardPoints are allowed`,
+        `The following keys are not allowed: age, gender,\n Only firstName, lastName, email, role, emails, profileImage, coverImage, emailVerifiedAt, phoneNumbers, address, dateOfBirth, customerId, flights, hotels, rewardPoints are allowed`,
       );
     });
 

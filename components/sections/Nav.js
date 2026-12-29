@@ -10,19 +10,33 @@ import user from "@/public/icons/user.svg";
 import card from "@/public/icons/card.svg";
 import settings from "@/public/icons/settings.svg";
 import Image from "next/image";
-import { BookCopyIcon, Heart, HelpCircle, Sparkles } from "lucide-react";
+import { BookCopyIcon, Heart, HelpCircle, ShieldCheck, Sparkles } from "lucide-react";
 import { getUserDetails } from "@/lib/services/user";
+import { isAdminIdentity } from "@/lib/auth/adminAccess";
 
 export async function Nav({ className, type = "default", session, ...props }) {
   const isLoggedIn = !!session?.user;
-  let nameOfUser, avatar;
+  let nameOfUser, avatar, isAdmin = false;
   if (isLoggedIn) {
     const userData = await getUserDetails(session?.user?.id);
     avatar = userData?.profileImage;
     nameOfUser = (userData?.firstName || "Guest") + " " + (userData?.lastName || "");
+    isAdmin = isAdminIdentity({
+      role: userData?.role,
+      email: session?.user?.email || userData?.email,
+    });
   }
 
   const sideBarLinksUser = [
+    ...(isAdmin
+      ? [
+          {
+            title: "Homepage admin",
+            href: "/admin",
+            icon: <ShieldCheck height={18} width={18} />,
+          },
+        ]
+      : []),
     {
       title: "Profile",
       href: "/user/profile",
