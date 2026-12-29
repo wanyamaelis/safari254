@@ -19,6 +19,11 @@ export const FlightDestinations = dynamic(
 );
 
 const flightPricesMock = [120, 95, 145, 180, 110, 160, 210, 135];
+const FALLBACK_DESTINATION_IMAGE =
+  "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&auto=format&fit=crop&q=80";
+
+const isUsableImage = (value) =>
+  typeof value === "string" && /^(https?:\/\/|\/)/.test(value);
 
 async function DestinationsSection() {
   const popularDestinations = await getPopularFlightDestinations(8);
@@ -41,7 +46,9 @@ async function DestinationsSection() {
             city: destination.city || "Nairobi",
             country: destination.country || "Kenya",
             code: destination.iataCode || "NBO",
-            image: destination.image || "https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800&auto=format&fit=crop&q=80",
+            image: isUsableImage(destination.image)
+              ? destination.image
+              : FALLBACK_DESTINATION_IMAGE,
           };
 
           const filterOutCurrentDestination = popularDestinations.filter(

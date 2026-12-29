@@ -1,30 +1,45 @@
 import { Hotel } from "@/lib/db/models";
 import { connectToDB } from "@/lib/db/utilsDB";
 
+function uniquePlaces(hotels) {
+  const seen = new Set();
+  const places = [];
+
+  for (const hotel of hotels) {
+    const city = hotel.address?.city;
+    const country = hotel.address?.country;
+    if (!city || !country) continue;
+
+    const key = `${city}|${country}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    places.push({ city, country, type: "place" });
+  }
+
+  return places;
+}
+
 export async function GET(req) {
   const searchParams = Object.fromEntries(new URL(req.url).searchParams);
-  const limit = searchParams?.limit || 10;
+  const limit = Number(searchParams?.limit) || 10;
   const searchQuery = searchParams?.searchQuery;
 
   try {
     await connectToDB();
 
     if (!searchQuery || searchQuery.trim() === "") {
-      const hotels = await Hotel.find({})
+      // Newest stays first so featured safari destinations lead the suggestions.
+      const hotels = await Hotel.find({ isDeleted: { $ne: true } })
+        .sort({ createdAt: -1 })
         .limit(limit)
         .select("address -_id")
+        .lean()
         .exec();
 
       return Response.json({
         success: true,
         message: "Available places fetched successfully",
-        data: hotels.map((hotel) => {
-          return {
-            city: hotel.address.city,
-            country: hotel.address.country,
-            type: "place",
-          };
-        }),
+        data: uniquePlaces(hotels),
       });
     }
 
@@ -48,25 +63,13 @@ export async function GET(req) {
     })
       .limit(limit)
       .select("address -_id")
+      .lean()
       .exec();
-
-    const stringified = hotels.map((hotel) => {
-      return JSON.stringify({
-        city: hotel.address.city,
-        country: hotel.address.country,
-        type: "place",
-      }); // stringified to later remove duplicates and one in array is type place and another is type hotel
-    });
-
-    // eslint-disable-next-line no-undef
-    const filterDuplicates = Array.from(new Set(stringified), (x) =>
-      JSON.parse(x),
-    );
 
     return Response.json({
       success: true,
       message: "Available places fetched successfully",
-      data: filterDuplicates,
+      data: uniquePlaces(hotels),
     });
   } catch (e) {
     console.log(e);
