@@ -11,9 +11,11 @@ import { BrowsePropertyTypes } from "@/components/pages/home/sections/BrowseProp
 import { ShieldCheck, Sparkles, Headphones, Compass } from "lucide-react";
 import Link from "next/link";
 import routes from "@/data/routes.json";
+import { getHomepageSafariDestinations } from "@/lib/services/homepage";
 
 export default async function HomePage() {
   const session = await auth();
+  const safariDestinations = await getHomepageSafariDestinations();
 
   return (
     <div className="min-h-screen bg-[#f5f7fa] flex flex-col font-sans">
@@ -43,7 +45,7 @@ export default async function HomePage() {
 
       {/* Hero Section Featured Safari Destinations Carousel (Touch-friendly, responsive) */}
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 mt-6">
-        <HeroSafariCarousel />
+        <HeroSafariCarousel destinations={safariDestinations} />
       </div>
 
       {/* Booking.com Value Props & Genius Banner */}

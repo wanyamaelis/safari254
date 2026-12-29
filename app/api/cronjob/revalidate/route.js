@@ -9,5 +9,7 @@ export function GET(req) {
 
   revalidateTag("popularFlightDestinations");
   revalidateTag("popularHotelDestinations");
+  revalidateTag("homepageSafariDestinations");
+  revalidateTag("homepagePropertyTypes");
   return Response.json({ success: true, message: "Revalidated" });
 }
