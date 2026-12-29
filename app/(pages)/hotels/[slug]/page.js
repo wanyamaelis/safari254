@@ -13,7 +13,7 @@ import { LikeButton } from "@/components/local-ui/likeButton";
 import { auth } from "@/lib/auth";
 import FlightOrHotelReview from "@/components/sections/FlightOrHotelReview";
 import { getUserDetails } from "@/lib/services/user";
-import { formatCurrency, groupBy } from "@/lib/utils";
+import { decodeRouteParam, formatCurrency, groupBy } from "@/lib/utils";
 import { Dropdown } from "@/components/local-ui/Dropdown";
 import RoomDetailsModal from "@/components/pages/hotels.[slug]/sections/RoomDetailsModal";
 import {
@@ -40,7 +40,7 @@ import NotFound from "@/app/not-found";
 import routes from "@/data/routes.json";
 export default async function HotelDetailsPage({ params }) {
   const session = await auth();
-  const slug = params.slug;
+  const slug = decodeRouteParam(params.slug);
 
   const searchState = JSON.parse(
     cookies().get("hotelSearchState")?.value || "{}",
@@ -58,12 +58,13 @@ export default async function HotelDetailsPage({ params }) {
 
   const hotelDetails = await getHotel(slug, searchState);
 
-  if (Object.keys(hotelDetails).length === 0) return notFound();
+  if (!hotelDetails || Object.keys(hotelDetails).length === 0)
+    return notFound();
 
   const reviews = await getManyDocs(
     "HotelReview",
     { hotelId: strToObjectId(hotelDetails._id), slug },
-    [hotelDetails._id + "_review", params.slug + "_review", "hotelReviews"],
+    [hotelDetails._id + "_review", slug + "_review", "hotelReviews"],
   );
 
   const totalRatingsSum = reviews.reduce(
@@ -186,7 +187,9 @@ export default async function HotelDetailsPage({ params }) {
               </svg>
             </Button>
             <Button asChild>
-              <Link href={`/hotels/${params.slug}/book`}>Book now</Link>
+              <Link href={`/hotels/${encodeURIComponent(slug)}/book`}>
+                Book now
+              </Link>
             </Button>
           </div>
         </div>
