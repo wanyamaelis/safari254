@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   Loader2,
   Plane,
@@ -492,6 +493,17 @@ export function LiveFlightOffers({
                       ))}
                     </ul>
                   )}
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-medium text-[#008009]">
+                    <span className="flex items-center gap-1">
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      <span>Cabin bag included</span>
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                      <span>Free seat allocation at check-in</span>
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex flex-col items-end gap-2">
