@@ -3,7 +3,8 @@ import { FlightDestinations } from "@/components/pages/flights/sections/FlightDe
 import { auth } from "@/lib/auth";
 import { getRecentSearches } from "@/lib/services";
 import { RecentSearches } from "@/components/sections/RecentSearches";
-import { Plane, ShieldCheck, Clock, Luggage } from "lucide-react";
+import { Plane, ShieldCheck, Clock, Luggage, Radio } from "lucide-react";
+import Link from "next/link";
 
 export default async function Flights() {
   const session = await auth();
@@ -41,6 +42,20 @@ export default async function Flights() {
             <SearchFlightsForm />
           </div>
         </div>
+      </div>
+
+      <div className="mx-auto mt-4 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/flights/live"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#006ce4]/30 bg-white px-4 py-3 text-sm shadow-xs transition hover:border-[#006ce4]"
+        >
+          <span className="flex items-center gap-2 font-semibold text-[#1a1a1a]">
+            <Radio className="h-4 w-4 shrink-0 text-[#006ce4]" />
+            New: live search, reservation and e-ticketing powered by OTAIP
+            open-source agents
+          </span>
+          <span className="font-bold text-[#006ce4]">Open live booking →</span>
+        </Link>
       </div>
 
       {/* Flight Value Pillars */}
