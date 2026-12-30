@@ -261,6 +261,74 @@ curl "http://localhost:3000/api/flights/available_airports?searchQuery=dxb"
 }
 ```
 
+## 🛫 Live Flight Booking (OTAIP)
+
+These endpoints run the open-source [OTAIP](https://github.com/TelivityAI/otaip) flight agents (Apache-2.0): `AvailabilitySearch` (search), adapter pricing (re-price), `PnrBuilder` (reservation / GDS PNR) and `TicketIssuance` (e-tickets).
+
+Inventory comes from the site's scheduled flights through the built-in `safari254` adapter. If `DUFFEL_API_KEY` is set, the OTAIP Duffel adapter is added as an extra live source (search and pricing only).
+
+### Search live fares
+
+**Endpoint:** `POST /api/flights/live/search`
+
+**Body:**
+
+```json
+{
+  "origin": "DXB",
+  "destination": "LHR",
+  "departureDate": "2027-01-05",
+  "adults": 1,
+  "children": 0,
+  "infants": 0,
+  "cabinClass": "economy",
+  "currency": "USD",
+  "directOnly": false
+}
+```
+
+**Response (200):** `data.offers` is a list of OTAIP `SearchOffer` objects (`offer_id`, `source`, `itinerary`, `price`) plus `sourceStatus`, `truncated` and `warnings`.
+
+### Re-price an offer
+
+**Endpoint:** `POST /api/flights/live/price`
+
+**Body:** `{ "offerId": "...", "source": "safari254", "currency": "USD", "search": { ...search body } }`
+
+Returns the current fare if the offer is still available (`409` when it is not).
+
+### Reserve a fare (PNR)
+
+**Endpoint:** `POST /api/flights/live/reserve` — requires an authenticated session.
+
+**Body:** the search body extended with:
+
+```json
+{
+  "offerId": "s254.<itineraryId>.economy.1.0.0",
+  "source": "safari254",
+  "itinerarySignature": "EK2904:DXB-IST@2027-01-05|EK2904:IST-LHR@2027-01-05",
+  "passengers": [{ "firstName": "Amara", "lastName": "Okafor", "type": "ADT" }],
+  "contact": { "email": "amara@example.com", "phone": "+254700000000" }
+}
+```
+
+The server re-runs the search, re-prices the offer and builds a 24-hour hold with OTAIP `PnrBuilder`. The response contains the `pnrLocator`, PNR commands and fare breakdown; the reservation is stored in the `FlightOrder` collection.
+
+### Issue the e-ticket
+
+**Endpoint:** `POST /api/flights/live/ticket` — requires an authenticated session.
+
+**Body:** `{ "orderId": "<24-char id>" }`
+
+Re-validates availability and fare, then issues one e-ticket per passenger with OTAIP `TicketIssuance`. The endpoint is idempotent: a ticketed order returns its existing tickets.
+
+### List my live reservations
+
+**Endpoint:** `GET /api/flights/live/orders` — requires an authenticated session.
+
+---
+
 ## 🏨 Hotel Search Endpoints
 
 ### Get Available Places

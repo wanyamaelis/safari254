@@ -161,6 +161,7 @@ MAIL_SENDER_EMAIL=noreply@yourdomain.com
 | `STRIPE_SECRET_KEY`     | Stripe secret key for payments      | Yes      | `sk_test_...`                                    |
 | `NEXT_PUBLIC_STRIPE_PK` | Stripe publishable key              | Yes      | `pk_test_...`                                    |
 | `MAIL_API_TOKEN`        | Mailjet API token for emails        | Yes      | `your_mailjet_api_token`                         |
+| `DUFFEL_API_KEY`        | Optional Duffel token for the OTAIP live flight adapter (enables the extra live source; leave unset to use only the built-in `safari254` catalog) | No | `duffel_test_...` |
 
 ## 🗄️ Database Setup
 

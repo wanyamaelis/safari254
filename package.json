@@ -18,6 +18,12 @@
   },
   "dependencies": {
     "@auth/mongodb-adapter": "^3.7.4",
+    "@otaip/adapter-duffel": "^0.7.4",
+    "@otaip/agents-booking": "^0.7.4",
+    "@otaip/agents-pricing": "^0.7.4",
+    "@otaip/agents-search": "^0.7.4",
+    "@otaip/agents-ticketing": "^0.7.4",
+    "@otaip/core": "^0.7.4",
     "@radix-ui/react-accordion": "^1.1.2",
     "@radix-ui/react-alert-dialog": "^1.1.2",
     "@radix-ui/react-avatar": "^1.0.4",
