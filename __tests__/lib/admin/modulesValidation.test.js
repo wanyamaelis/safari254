@@ -8,6 +8,7 @@ import {
   SUPPORTED_CURRENCIES,
   getSupplierDefinition,
 } from "../../../data/modules";
+import { hasLiveSupplierTest } from "../../../lib/modules/supplierTests";
 
 describe("Modules admin validation Testing", () => {
   test("Testing module updates coerce markup strings and accept status and currency", () => {
@@ -110,5 +111,16 @@ describe("Modules catalog integrity Testing", () => {
     expect(viator.credentialFields.map((field) => field.key)).toEqual([
       "apiKey",
     ]);
+  });
+
+  test("Testing every supplier adapter referenced by the catalog has a connection test", () => {
+    const adapters = MODULES.flatMap((moduleDef) =>
+      moduleDef.suppliers.map((supplier) => supplier.adapter),
+    ).filter(Boolean);
+
+    expect(adapters.length).toBeGreaterThanOrEqual(11);
+    for (const adapter of adapters) {
+      expect(hasLiveSupplierTest(adapter)).toBe(true);
+    }
   });
 });

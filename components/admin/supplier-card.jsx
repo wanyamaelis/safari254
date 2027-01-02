@@ -238,6 +238,18 @@ export function SupplierCard({ moduleKey, supplier, onUpdated }) {
           <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
             {current.description}
           </p>
+          {current.auth ? (
+            <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+              <span className="font-bold text-foreground">Auth:</span>{" "}
+              {current.auth}
+            </p>
+          ) : null}
+          {current.sdk ? (
+            <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+              <span className="font-bold text-foreground">SDK:</span>{" "}
+              {current.sdk}
+            </p>
+          ) : null}
           {current.docsUrl ? (
             <a
               href={current.docsUrl}
@@ -293,17 +305,55 @@ export function SupplierCard({ moduleKey, supplier, onUpdated }) {
             {current.fields.map((field) => {
               const inputId = `supplier-${supplier.key}-${field.key}`;
               const isVisible = Boolean(visibleFields[field.key]);
+              const isSecret = field.secret !== false;
+              const savedHint = field.configured
+                ? isSecret
+                  ? "Saved and encrypted. Leave blank to keep it."
+                  : "Saved. Leave blank to keep it."
+                : undefined;
+
+              if (!isSecret) {
+                return (
+                  <FormField
+                    key={field.key}
+                    id={inputId}
+                    label={field.label}
+                    required={field.required}
+                    hint={savedHint}
+                  >
+                    <input
+                      id={inputId}
+                      name={inputId}
+                      type="text"
+                      autoComplete="off"
+                      spellCheck={false}
+                      disabled={busy}
+                      value={values[field.key] || ""}
+                      placeholder={
+                        field.configured
+                          ? "Saved — enter a new value to replace"
+                          : field.placeholder || "Enter value"
+                      }
+                      onChange={(event) => {
+                        const { value } = event.target;
+                        setValues((previous) => ({
+                          ...previous,
+                          [field.key]: value,
+                        }));
+                      }}
+                      className={adminFieldClass(false)}
+                    />
+                  </FormField>
+                );
+              }
+
               return (
                 <FormField
                   key={field.key}
                   id={inputId}
                   label={field.label}
                   required={field.required}
-                  hint={
-                    field.configured
-                      ? "Saved and encrypted. Leave blank to keep it."
-                      : undefined
-                  }
+                  hint={savedHint}
                 >
                   <div className="relative">
                     <input
