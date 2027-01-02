@@ -1,13 +1,13 @@
 import { FlightsFilter } from "@/components/pages/flights.search/sections/FlightFilter";
 import { getManyDocs } from "@/lib/db/getOperationDB";
 import { multiSegmentCombinedFareBreakDown } from "@/lib/db/schema/flightItineraries";
-import { parseFlightSearchParams } from "@/lib/utils";
+import { decodeRouteParam, parseFlightSearchParams } from "@/lib/utils";
 import validateFlightSearchFilter from "@/lib/zodSchemas/flightSearchFilterValidation";
 import { endOfDay, startOfDay } from "date-fns";
 import { getTimezoneOffset } from "date-fns-tz";
 import { cookies } from "next/headers";
 async function FlightFilterPage({ params }) {
-  const decoded = decodeURIComponent(params.query);
+  const decoded = decodeRouteParam(params.query);
   const pObj = Object.fromEntries(new URLSearchParams(decoded));
   const parsedSearchParams = parseFlightSearchParams(pObj);
   const {

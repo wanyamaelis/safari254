@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FilterRating } from "@/components/local-ui/FilterRating";
 
-import { cn } from "@/lib/utils";
+import { cn, decodeRouteParam } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -100,7 +100,7 @@ export function FlightsFilter({ filters, defaultFilterObj, query, className }) {
   }
 
   function handleApplyFilter(e) {
-    const searchParams = new URLSearchParams(decodeURIComponent(query));
+    const searchParams = new URLSearchParams(decodeRouteParam(query));
     for (const [key, value] of Object.entries(flightFilterState)) {
       searchParams.set("filter_" + key, value.join(","));
     }

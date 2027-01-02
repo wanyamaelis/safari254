@@ -13,8 +13,9 @@ import { singleRoomFareBreakdown } from "@/lib/helpers/hotels/priceCalculation";
 import { EmptyResult } from "@/components/EmptyResult";
 import { cookies } from "next/headers";
 import SetCookies from "@/components/helpers/SetCookies";
+import { decodeRouteParam } from "@/lib/utils";
 export default async function HotelResultPage({ params }) {
-  const decodedSp = decodeURIComponent(params.hotelSearchParams);
+  const decodedSp = decodeRouteParam(params.hotelSearchParams);
   const spObj = Object.fromEntries(new URLSearchParams(decodedSp));
 
   let filters = extractFiltersObjFromSearchParams(spObj);

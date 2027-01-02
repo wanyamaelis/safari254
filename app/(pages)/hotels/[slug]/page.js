@@ -30,7 +30,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { View, X } from "lucide-react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { strToObjectId } from "@/lib/db/utilsDB";
 import { hotelPriceCalculation } from "@/lib/helpers/hotels/priceCalculation";
 import { getHotel } from "@/lib/services/hotels";
@@ -60,6 +60,10 @@ export default async function HotelDetailsPage({ params }) {
 
   if (!hotelDetails || Object.keys(hotelDetails).length === 0)
     return notFound();
+
+  if (slug !== hotelDetails.slug) {
+    redirect(`/hotels/${encodeURIComponent(hotelDetails.slug)}`);
+  }
 
   const reviews = await getManyDocs(
     "HotelReview",

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Fragment } from "react";
 import { usePathname } from "next/navigation";
+import { decodeRouteParam } from "@/lib/utils";
 export function BreadcrumbUI({ className }) {
   const pathname = usePathname().split("/");
   return (
@@ -18,10 +19,11 @@ export function BreadcrumbUI({ className }) {
       <BreadcrumbList>
         {pathname.map((path, i, arr) => {
           const link = path ? pathname.slice(0, i + 1).join("/") : "/";
+          const label = decodeRouteParam(path);
           if (arr.length - 1 === i) {
             return (
               <BreadcrumbItem key={path}>
-                <BreadcrumbPage>{path}</BreadcrumbPage>
+                <BreadcrumbPage>{label}</BreadcrumbPage>
               </BreadcrumbItem>
             );
           }
@@ -29,7 +31,7 @@ export function BreadcrumbUI({ className }) {
             <Fragment key={path}>
               <BreadcrumbItem>
                 <BreadcrumbLink className="text-tertiary" asChild>
-                  <Link href={link}>{path || "Home"}</Link>
+                  <Link href={link}>{label || "Home"}</Link>
                 </BreadcrumbLink>
               </BreadcrumbItem>
               <BreadcrumbSeparator />

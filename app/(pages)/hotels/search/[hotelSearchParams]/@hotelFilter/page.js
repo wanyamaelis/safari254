@@ -2,9 +2,10 @@ import { HotelsFilter } from "@/components/pages/hotels.search/sections/HotelsFi
 import { getHotelDefaultFilterValues } from "@/lib/services/hotels";
 import extractFiltersObjFromSearchParams from "@/lib/helpers/hotels/extractFiltersObjFromSearchParams";
 import validateHotelSearchFilter from "@/lib/zodSchemas/hotelSearchFilterValidation";
+import { decodeRouteParam } from "@/lib/utils";
 
 async function HotelFilterPage({ params }) {
-  const decodedSp = decodeURIComponent(params.hotelSearchParams);
+  const decodedSp = decodeRouteParam(params.hotelSearchParams);
   const spObj = Object.fromEntries(new URLSearchParams(decodedSp));
   const filtersParams = extractFiltersObjFromSearchParams(spObj);
   const validatedFilters = validateHotelSearchFilter(filtersParams);
