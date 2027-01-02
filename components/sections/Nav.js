@@ -31,7 +31,7 @@ export async function Nav({ className, type = "default", session, ...props }) {
     ...(isAdmin
       ? [
           {
-            title: "Homepage admin",
+            title: "Admin dashboard",
             href: "/admin",
             icon: <ShieldCheck height={18} width={18} />,
           },
