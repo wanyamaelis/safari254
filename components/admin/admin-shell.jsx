@@ -9,6 +9,7 @@ import {
   ExternalLink,
   LayoutDashboard,
   Menu,
+  Puzzle,
   ShieldCheck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/bookings", label: "Bookings", icon: CalendarDays },
   { href: "/admin/homepage", label: "Homepage", icon: Compass },
+  { href: "/admin/modules", label: "Modules & partners", icon: Puzzle },
 ];
 
 function isActivePath(pathname, item) {

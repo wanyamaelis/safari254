@@ -13,6 +13,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
+      "@": rootDir,
       "server-only": path.join(rootDir, "__tests__/mocks/server-only.js"),
     },
   },
